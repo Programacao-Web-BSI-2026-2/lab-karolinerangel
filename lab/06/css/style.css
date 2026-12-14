@@ -1,0 +1,213 @@
+/* ===== 1. Variáveis de cor (paleta) ===== */
+:root {
+    --cor-primaria: #263a87;
+    --cor-primaria-clara: #e3eafb;
+    --cor-fundo: #f1f4f9;
+    --cor-superficie: #ffffff;
+    --cor-texto: #2b2f38;
+    --cor-texto-suave: #6b7280;
+    --cor-borda: #dde2ea;
+}
+
+/* ===== 2. Reset de Box Model ===== */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+/* ===== 3. Layout macro com CSS Grid ===== */
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+        "header header"
+        "nav main";
+
+    font-family: "Ubuntu", "Segoe UI", Arial, sans-serif;
+    color: var(--cor-texto);
+    line-height: 1.6;
+    background-color: var(--cor-fundo);
+}
+
+header {
+    grid-area: header;
+}
+
+nav {
+    grid-area: nav;
+}
+
+main {
+    grid-area: main;
+}
+
+/* A divisão agora é feita pelo Grid e pelas bordas */
+hr {
+    display: none;
+}
+
+/* ===== 4. Cabeçalho ===== */
+header {
+    background-color: var(--cor-primaria);
+    color: #ffffff;
+    padding: 24px 32px;
+    border-bottom: 3px solid #4a6ee0;
+}
+
+header h1 {
+    margin: 0 0 6px;
+    font-size: 1.6rem;
+}
+
+header p {
+    margin: 0;
+    font-size: 0.9rem;
+    opacity: 0.85;
+}
+
+/* ===== 5. Menu lateral ===== */
+nav {
+    background-color: var(--cor-superficie);
+    border-right: 1px solid var(--cor-borda);
+    padding: 24px;
+}
+
+nav h2 {
+    margin: 0 0 12px;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--cor-texto-suave);
+}
+
+/* Lista principal */
+nav > ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+nav > ul > li {
+    margin-bottom: 6px;
+}
+
+/* Links do menu */
+nav a {
+    display: block;
+    padding: 8px 12px;
+    border-radius: 6px;
+    color: var(--cor-texto);
+    text-decoration: none;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+nav a:hover {
+    background-color: var(--cor-primaria-clara);
+    color: var(--cor-primaria);
+}
+
+/* Destaque do item atual (Início) */
+.pagina-atual {
+    display: block;
+    padding: 8px 12px;
+    border-left: 4px solid var(--cor-primaria);
+    border-radius: 6px;
+    background-color: var(--cor-primaria-clara);
+    color: var(--cor-primaria);
+}
+
+/* Títulos dos grupos (Registros / Trilhas) */
+.titulo-grupo {
+    display: block;
+    margin-top: 20px;
+    margin-bottom: 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--cor-borda);
+    font-size: 0.75rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--cor-texto-suave);
+}
+
+/* Lista de registros (ul dentro do grupo) */
+nav > ul > li > ul {
+    list-style: none;
+    padding-left: 0;
+    margin: 0;
+}
+
+/* Módulos (ol) */
+nav ol {
+    margin: 0;
+    padding-left: 22px;
+}
+
+nav ol > li {
+    margin-bottom: 14px;
+}
+
+nav ol > li > strong {
+    display: block;
+    margin-bottom: 4px;
+}
+
+/* Laboratórios dentro de cada módulo (ul) */
+nav ol ul {
+    margin: 0;
+    padding-left: 18px;
+    list-style: disc;
+}
+
+nav ol ul li {
+    margin: 2px 0;
+}
+
+nav ol ul a {
+    padding: 4px 8px;
+}
+
+.em-breve {
+    padding: 4px 8px;
+    color: var(--cor-texto-suave);
+    font-size: 0.9rem;
+}
+
+/* ===== 6. Conteúdo principal ===== */
+main {
+    padding: 32px;
+}
+
+main h2 {
+    margin-top: 0;
+    color: var(--cor-primaria);
+}
+
+main p {
+    max-width: 800px;
+}
+
+/* ===== 7. Responsividade (mobile) ===== */
+@media (max-width: 768px) {
+    body {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto 1fr;
+        grid-template-areas:
+            "header"
+            "nav"
+            "main";
+    }
+
+    nav {
+        border-right: none;
+        border-bottom: 1px solid var(--cor-borda);
+    }
+
+    header,
+    nav,
+    main {
+        padding: 20px;
+    }
+}
